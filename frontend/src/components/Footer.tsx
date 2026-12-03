@@ -5,22 +5,23 @@ import { HOSPITAL_INFO, DEPARTMENTS } from '../config/hospitalData';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-hospital-navy text-white pt-20 pb-12 border-t border-slate-800">
+    <footer className="bg-hospital-navy text-white pt-20 pb-12 border-t border-sky-200/20 relative">
+      <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#DCEFFA] via-sky-400/60 to-[#4C2A75]" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-slate-800/80">
           {/* Col 1: Brand & Philosophy (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg overflow-hidden bg-white p-0.5 flex items-center justify-center">
+              <div className="h-11 rounded-lg overflow-hidden bg-white px-2 py-1 flex items-center justify-center shrink-0">
                 <img
-                  src="/images/mahajan-logo.jpg"
-                  alt="Mahajan Hospital Logo"
-                  className="w-full h-full object-contain"
+                  src={HOSPITAL_INFO.branding.logoUrl}
+                  alt={HOSPITAL_INFO.branding.logoAlt}
+                  className="h-full w-auto object-contain"
                   onError={(e) => {
                     const target = e.currentTarget;
                     target.style.display = 'none';
-                    target.parentElement!.innerHTML = '<div class="w-full h-full bg-hospital-navy flex items-center justify-center text-white font-bold text-xs">MH</div>';
+                    target.parentElement!.innerHTML = '<div class="px-2 bg-hospital-navy flex items-center justify-center text-white font-bold text-xs">MH</div>';
                   }}
                 />
               </div>
@@ -73,14 +74,14 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-slate-300 grid grid-cols-1 gap-1">
               {DEPARTMENTS.slice(0, 8).map((dept) => (
                 <li key={dept.id}>
-                  <Link to="/departments" className="hover:text-sky-300 transition-colors flex items-center justify-between">
+                  <Link to={`/departments/${dept.id}`} className="hover:text-sky-300 transition-colors flex items-center justify-between">
                     <span>{dept.name}</span>
                   </Link>
                 </li>
               ))}
               <li>
                 <Link to="/departments" className="text-sky-400 hover:text-sky-300 font-medium inline-flex items-center gap-1 mt-1">
-                  View all 14 departments <ArrowUpRight className="w-3 h-3" />
+                  View all departments <ArrowUpRight className="w-3 h-3" />
                 </Link>
               </li>
             </ul>
@@ -140,6 +141,17 @@ export const Footer: React.FC = () => {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>
             © {new Date().getFullYear()} Mahajan Multispecialist Hospital, Satara. All rights reserved.
+          </p>
+          <p className="text-slate-400">
+            Designed &amp; Developed by{' '}
+            <a
+              href="https://cloudtechnologiess.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-white underline decoration-slate-600 underline-offset-4 transition-colors"
+            >
+              Cloud Technologies
+            </a>
           </p>
           <div className="flex items-center gap-6">
             <span className="italic text-slate-400 font-medium">

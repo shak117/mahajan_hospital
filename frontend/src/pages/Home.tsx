@@ -4,6 +4,7 @@ import { IntroductionSection } from '../sections/IntroductionSection';
 import { HighlightsSection } from '../sections/HighlightsSection';
 import { DepartmentsSection } from '../sections/DepartmentsSection';
 import { FacilitiesSection } from '../sections/FacilitiesSection';
+import { InsurancePartnersSection } from '../sections/InsurancePartnersSection';
 import { DirectorsSection } from '../sections/DirectorsSection';
 import { WhyMahajanSection } from '../sections/WhyMahajanSection';
 import { AppointmentCtaSection } from '../sections/AppointmentCtaSection';
@@ -27,7 +28,10 @@ export const Home: React.FC = () => {
       {/* SECTION 6: ADVANCED FACILITIES */}
       <FacilitiesSection />
 
-      {/* SECTION 7: OUR DIRECTORS */}
+      {/* SECTION 7: INSURANCE & TPA PARTNERS */}
+      <InsurancePartnersSection />
+
+      {/* SECTION 8: OUR DIRECTORS */}
       <DirectorsSection />
 
       {/* SECTION 8: WHY MAHAJAN */}

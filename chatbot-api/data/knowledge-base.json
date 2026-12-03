@@ -1,0 +1,544 @@
+{
+  "hospital": {
+    "name": "Mahajan Multispecialist Hospital",
+    "city": "Satara, Maharashtra",
+    "address": "529/A/13/15, Parasnis Colony, Powai Naka, Satara – 415001, Maharashtra, India.",
+    "opdPhone": "+91 9075023025",
+    "opdPhoneTel": "tel:+919075023025",
+    "emergencyPhone": "02162 232299",
+    "emergencyPhoneTel": "tel:02162232299",
+    "email": "mahajanhealthcare@outlook.com",
+    "opdHours": "Monday – Saturday: 9:00 AM – 8:00 PM",
+    "emergencyHours": "24 Hours / 7 Days a Week",
+    "visitingHours": "10:00 AM – 12:00 PM & 5:00 PM – 7:00 PM",
+    "whatsappUrl": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mahajan+Multispecialist+Hospital+Powai+Naka+Satara"
+  },
+  "medicalDisclaimer": "Administrative information only — this assistant is not a substitute for a qualified medical professional.",
+  "intents": [
+    {
+      "id": "emergency",
+      "priority": 100,
+      "minScore": 6,
+      "phrases": [
+        "medical emergency",
+        "chest pain",
+        "heart attack",
+        "severe bleeding",
+        "difficulty breathing",
+        "breathing trouble",
+        "shortness of breath",
+        "road accident",
+        "emergency casualty",
+        "call ambulance",
+        "urgent medical help",
+        "head injury"
+      ],
+      "keywords": [
+        "emergency",
+        "casualty",
+        "ambulance",
+        "accident",
+        "unconscious",
+        "bleeding",
+        "stroke",
+        "trauma",
+        "urgent",
+        "critical"
+      ],
+      "reply": "If this is a medical emergency, please seek immediate medical attention or contact our 24/7 Emergency & Casualty desk right away at 02162 232299 (or visit Mahajan Multispecialist Hospital, Powai Naka, Satara). Note: This assistant provides administrative information only and is not a substitute for a qualified medical professional.",
+      "actions": [
+        {
+          "label": "Call 24/7 Emergency (02162 232299)",
+          "type": "phone",
+          "value": "tel:02162232299"
+        },
+        {
+          "label": "Hospital Directions",
+          "type": "external",
+          "value": "https://www.google.com/maps/search/?api=1&query=Mahajan+Multispecialist+Hospital+Powai+Naka+Satara"
+        },
+        {
+          "label": "Contact Page",
+          "type": "internal",
+          "value": "/contact"
+        }
+      ]
+    },
+    {
+      "id": "medical_safety",
+      "priority": 95,
+      "minScore": 6,
+      "phrases": [
+        "what medicine should",
+        "which tablet should",
+        "suggest medicine",
+        "suggest treatment",
+        "diagnose my",
+        "read my report",
+        "interpret my report",
+        "check my report",
+        "prescribe medicine",
+        "medical advice"
+      ],
+      "keywords": [
+        "diagnose",
+        "diagnosis",
+        "prescribe",
+        "prescription",
+        "dosage",
+        "medicine",
+        "medication",
+        "tablet",
+        "tablets",
+        "antibiotic",
+        "painkiller",
+        "symptom",
+        "symptoms",
+        "report",
+        "treatment plan"
+      ],
+      "reply": "I can only share administrative information about Mahajan Multispecialist Hospital and cannot provide medical diagnoses, prescribe medications, recommend treatments, or interpret medical reports. This assistant is not a substitute for a qualified medical professional. To consult a specialist, you can enquire about an appointment on WhatsApp (+91 9075023025).",
+      "actions": [
+        {
+          "label": "Enquire for Consultation on WhatsApp",
+          "type": "whatsapp",
+          "value": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20a%20doctor%20consultation."
+        },
+        {
+          "label": "Explore Departments",
+          "type": "internal",
+          "value": "/departments"
+        }
+      ]
+    },
+    {
+      "id": "orthopaedics",
+      "priority": 90,
+      "minScore": 6,
+      "phrases": [
+        "orthopaedics robotic joint replacement",
+        "robotic joint replacement",
+        "joint replacement",
+        "knee replacement",
+        "hip replacement",
+        "bone fracture",
+        "sports injury",
+        "orthopaedic surgeon",
+        "orthopedic surgeon"
+      ],
+      "keywords": [
+        "orthopaedics",
+        "orthopedics",
+        "orthopaedic",
+        "orthopedic",
+        "ortho",
+        "robotic",
+        "arthroscopy",
+        "joint",
+        "knee",
+        "hip",
+        "fracture",
+        "bone",
+        "pelvic"
+      ],
+      "reply": "Orthopaedics & Robotic Joint Replacement at Mahajan Multispecialist Hospital offers advanced orthopaedic care and robotic-assisted joint replacement focused on restoring mobility, precision and quality of life. Services include robotic-assisted knee & hip joint replacement, knee & shoulder arthroscopy, complex fracture care, and sports injury rehabilitation, led by Dr. Abhishek Suresh Mahajan.",
+      "actions": [
+        {
+          "label": "View Orthopaedics Details",
+          "type": "internal",
+          "value": "/departments/orthopaedics"
+        },
+        {
+          "label": "Enquire on WhatsApp",
+          "type": "whatsapp",
+          "value": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20Orthopaedics%20%26%20Robotic%20Joint%20Replacement."
+        }
+      ]
+    },
+    {
+      "id": "appointment",
+      "priority": 85,
+      "minScore": 6,
+      "phrases": [
+        "book an appointment",
+        "book appointment",
+        "schedule an appointment",
+        "appointment enquiry",
+        "opd appointment",
+        "visit a doctor",
+        "see a doctor",
+        "consultation slot",
+        "book consultation",
+        "opd visit"
+      ],
+      "keywords": [
+        "appointment",
+        "appointments",
+        "book",
+        "booking",
+        "schedule",
+        "slot",
+        "consultation",
+        "consult",
+        "whatsapp",
+        "enquire",
+        "enquiry"
+      ],
+      "reply": "To submit an appointment enquiry for Mahajan Multispecialist Hospital (OPD Hours: Monday – Saturday, 9:00 AM – 8:00 PM), please message our coordination desk on WhatsApp at +91 9075023025 or use the appointment enquiry form on our Contact page. Submitting an enquiry does not automatically confirm a slot — our coordination desk will follow up regarding timing and availability.",
+      "actions": [
+        {
+          "label": "Enquire on WhatsApp (+91 9075023025)",
+          "type": "whatsapp",
+          "value": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment."
+        },
+        {
+          "label": "Appointment Enquiry Form",
+          "type": "internal",
+          "value": "/contact#appointment-enquiry"
+        }
+      ]
+    },
+    {
+      "id": "departments",
+      "priority": 80,
+      "minScore": 6,
+      "phrases": [
+        "what departments",
+        "available departments",
+        "medical departments",
+        "medical specialities",
+        "medical specialties",
+        "explore departments",
+        "hospital departments",
+        "clinical divisions"
+      ],
+      "keywords": [
+        "department",
+        "departments",
+        "speciality",
+        "specialities",
+        "specialty",
+        "specialties",
+        "dermatology",
+        "cosmetology",
+        "neurosurgery",
+        "anaesthesia",
+        "laparoscopy",
+        "vascular",
+        "plastic",
+        "faciomaxillary",
+        "pathology",
+        "radiology",
+        "general surgery",
+        "general medicine"
+      ],
+      "reply": "Mahajan Multispecialist Hospital offers specialized clinical departments including Trauma & Emergency, Orthopaedics & Robotic Joint Replacement, Dermatology & Cosmetology, Anaesthesia & Pain Management, Neurosurgery – Brain & Spine, General Medicine & Critical Care, General Surgery & Laparoscopy, Plastic & Reconstructive Surgery, Vascular Surgery, Pathology, Radiology, and Faciomaxillary Surgery.",
+      "actions": [
+        {
+          "label": "View All Departments",
+          "type": "internal",
+          "value": "/departments"
+        },
+        {
+          "label": "Orthopaedics & Robotic Care",
+          "type": "internal",
+          "value": "/departments/orthopaedics"
+        }
+      ]
+    },
+    {
+      "id": "doctors",
+      "priority": 75,
+      "minScore": 6,
+      "phrases": [
+        "meet our doctors",
+        "our doctors",
+        "hospital directors",
+        "our directors",
+        "dr abhishek",
+        "abhishek mahajan",
+        "dr mugdha",
+        "mugdha mahajan",
+        "managing director",
+        "medical team"
+      ],
+      "keywords": [
+        "doctor",
+        "doctors",
+        "director",
+        "directors",
+        "specialist",
+        "specialists",
+        "surgeon",
+        "anaesthetist",
+        "intensivist",
+        "abhishek",
+        "mugdha"
+      ],
+      "reply": "Our hospital is led by Dr. Abhishek Suresh Mahajan (Consultant Orthopaedic Surgeon & Managing Director — MBBS, MS (Orth), DNB, FCPS, MCh (Orth), MNAMS, FICS, FACS, FRSPH, MRCS, MBA) and Dr. Mugdha Abhishek Mahajan (Consultant Anaesthetist, Intensivist & Pain Management Specialist — MBBS, MD, DNB). For consultant availability across specific specialities, please contact our coordination desk on +91 9075023025.",
+      "actions": [
+        {
+          "label": "Meet Our Directors",
+          "type": "internal",
+          "value": "/directors"
+        },
+        {
+          "label": "Enquire on WhatsApp",
+          "type": "whatsapp",
+          "value": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20doctor%20consultation%20availability."
+        }
+      ]
+    },
+    {
+      "id": "facilities",
+      "priority": 70,
+      "minScore": 6,
+      "phrases": [
+        "hospital facilities",
+        "available facilities",
+        "operation theatre",
+        "modular ot",
+        "laminar air flow",
+        "intensive care unit",
+        "24/7 pharmacy",
+        "patient rooms",
+        "deluxe room",
+        "diagnostic imaging"
+      ],
+      "keywords": [
+        "facility",
+        "facilities",
+        "infrastructure",
+        "icu",
+        "ot",
+        "theatre",
+        "pharmacy",
+        "laboratory",
+        "lab",
+        "xray",
+        "x-ray",
+        "ecg",
+        "echo",
+        "canteen",
+        "parking",
+        "rooms",
+        "arthroscope",
+        "c-arm",
+        "cssd"
+      ],
+      "reply": "Verified infrastructure at Mahajan Multispecialist Hospital includes 24/7 Emergency Care & Dedicated Casualty, Ultramodern ICU with in-house intensivist coverage, Modular Operating Theatres with Laminar Air Flow, Joint Replacement Robot, Arthroscope, Spine Microscope, C-Arm Imaging, CSSD sterilization, Pathology Laboratory, Digital X-rays, ECG & 2D-Echo, 24/7 Pharmacy, patient rooms (Semi-private, Private, Deluxe), consultation suites, parking, and canteen.",
+      "actions": [
+        {
+          "label": "Explore Facilities",
+          "type": "internal",
+          "value": "/facilities"
+        }
+      ]
+    },
+    {
+      "id": "insurance",
+      "priority": 65,
+      "minScore": 6,
+      "phrases": [
+        "insurance information",
+        "health insurance",
+        "tpa partners",
+        "cashless facility",
+        "insurance eligibility",
+        "billing desk",
+        "mediclaim"
+      ],
+      "keywords": [
+        "insurance",
+        "tpa",
+        "cashless",
+        "mediclaim",
+        "reimbursement",
+        "billing",
+        "claim",
+        "policy",
+        "coverage",
+        "empanelment"
+      ],
+      "reply": "Our billing and TPA coordination desk assists patients and families with health insurance policy eligibility verification, cashless pre-authorization guidance, and reimbursement documentation prior to admission or planned surgery. For current TPA or policy-specific enquiries, please call +91 9075023025 or message us on WhatsApp.",
+      "actions": [
+        {
+          "label": "Call Billing Desk (+91 9075023025)",
+          "type": "phone",
+          "value": "tel:+919075023025"
+        },
+        {
+          "label": "Insurance Enquiry on WhatsApp",
+          "type": "whatsapp",
+          "value": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20verify%20health%20insurance%20and%20TPA%20eligibility."
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "priority": 60,
+      "minScore": 6,
+      "phrases": [
+        "where is the hospital",
+        "hospital address",
+        "hospital location",
+        "powai naka",
+        "parasnis colony",
+        "how to reach",
+        "google maps"
+      ],
+      "keywords": [
+        "location",
+        "located",
+        "address",
+        "where",
+        "map",
+        "maps",
+        "directions",
+        "satara",
+        "pincode",
+        "415001"
+      ],
+      "reply": "Mahajan Multispecialist Hospital is located at: 529/A/13/15, Parasnis Colony, Powai Naka, Satara – 415001, Maharashtra, India.",
+      "actions": [
+        {
+          "label": "Open in Google Maps",
+          "type": "external",
+          "value": "https://www.google.com/maps/search/?api=1&query=Mahajan+Multispecialist+Hospital+Powai+Naka+Satara"
+        },
+        {
+          "label": "View Contact & Map",
+          "type": "internal",
+          "value": "/contact"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "priority": 55,
+      "minScore": 6,
+      "phrases": [
+        "contact hospital",
+        "contact details",
+        "phone number",
+        "opd timings",
+        "hospital timings",
+        "visiting hours",
+        "email address",
+        "working hours"
+      ],
+      "keywords": [
+        "contact",
+        "phone",
+        "number",
+        "call",
+        "helpline",
+        "email",
+        "timing",
+        "timings",
+        "hours",
+        "open"
+      ],
+      "reply": "You can reach Mahajan Multispecialist Hospital via OPD & Appointment Desk (+91 9075023025), 24/7 Emergency Casualty (02162 232299), or email at mahajanhealthcare@outlook.com. OPD Timings: Monday – Saturday, 9:00 AM – 8:00 PM. Visiting Hours: 10:00 AM – 12:00 PM & 5:00 PM – 7:00 PM.",
+      "actions": [
+        {
+          "label": "Call OPD (+91 9075023025)",
+          "type": "phone",
+          "value": "tel:+919075023025"
+        },
+        {
+          "label": "Open Contact Page",
+          "type": "internal",
+          "value": "/contact"
+        }
+      ]
+    },
+    {
+      "id": "hospital_info",
+      "priority": 50,
+      "minScore": 6,
+      "phrases": [
+        "about mahajan hospital",
+        "hospital information",
+        "tell me about hospital",
+        "about your hospital",
+        "what is mahajan hospital"
+      ],
+      "keywords": [
+        "about",
+        "mahajan",
+        "hospital",
+        "overview",
+        "institution",
+        "multispecialist"
+      ],
+      "reply": "Mahajan Multispecialist Hospital is a multidisciplinary healthcare institution at Powai Naka, Satara, combining robotic orthopaedic surgical capabilities, 24/7 dedicated trauma & emergency care, and ultramodern ICU infrastructure with compassionate, ethical patient care.",
+      "actions": [
+        {
+          "label": "About Mahajan Hospital",
+          "type": "internal",
+          "value": "/about"
+        },
+        {
+          "label": "Explore Departments",
+          "type": "internal",
+          "value": "/departments"
+        }
+      ]
+    },
+    {
+      "id": "greeting",
+      "priority": 40,
+      "minScore": 6,
+      "phrases": [
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hello there",
+        "hi there"
+      ],
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "namaste",
+        "greetings"
+      ],
+      "reply": "Hello! Welcome to Mahajan Multispecialist Hospital, Satara. I can help you with administrative information about our departments, doctors, facilities, timings, insurance coordination, and appointment enquiries. Please note that I am an administrative assistant and not a substitute for a qualified medical professional.",
+      "actions": [
+        {
+          "label": "Explore Departments",
+          "type": "internal",
+          "value": "/departments"
+        },
+        {
+          "label": "Enquire on WhatsApp",
+          "type": "whatsapp",
+          "value": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment."
+        }
+      ]
+    }
+  ],
+  "fallback": {
+    "intent": "unknown",
+    "reply": "I couldn't find a specific match for that question. I can assist with Mahajan Multispecialist Hospital's departments, Orthopaedics & Robotic Joint Replacement, doctors, facilities, insurance coordination, location, timings, and WhatsApp appointment enquiries. Please remember this assistant is not a substitute for a qualified medical professional.",
+    "actions": [
+      {
+        "label": "Explore Departments",
+        "type": "internal",
+        "value": "/departments"
+      },
+      {
+        "label": "Enquire on WhatsApp (+91 9075023025)",
+        "type": "whatsapp",
+        "value": "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20administrative%20assistance%20or%20an%20appointment%20enquiry."
+      },
+      {
+        "label": "Contact Hospital",
+        "type": "internal",
+        "value": "/contact"
+      }
+    ]
+  }
+}

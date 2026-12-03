@@ -34,6 +34,16 @@ export interface GalleryItem {
   category: string;
 }
 
+export interface InsurancePartnerItem {
+  id: string;
+  name: string;
+  logo: string;
+  alt: string;
+  verified: boolean;
+  qualityStatus: 'needs_hq_replacement' | 'preview_extracted';
+  auditNote: string;
+}
+
 export interface DirectorItem {
   name: string;
   title: string;
@@ -72,6 +82,10 @@ export const HOSPITAL_INFO = {
     opd: "Monday – Saturday: 9:00 AM – 8:00 PM",
     emergency: "24 Hours / 7 Days a Week",
     visitingHours: "10:00 AM – 12:00 PM & 5:00 PM – 7:00 PM"
+  },
+  branding: {
+    logoUrl: "/assets/branding/mahajan-logo.png",
+    logoAlt: "Mahajan Multispecialist Hospital Logo"
   }
 };
 
@@ -198,17 +212,17 @@ export const DEPARTMENTS: DepartmentItem[] = [
   },
   {
     id: "orthopaedics",
-    name: "Orthopaedics",
+    name: "Orthopaedics & Robotic Joint Replacement",
     tagline: "Robotic joint precision & mobility restoration",
-    description: "Comprehensive musculoskeletal care led by Dr. Abhishek Mahajan, featuring robotic joint replacement, arthroscopy, and complex fracture healing.",
+    description: "Advanced orthopaedic care and robotic-assisted joint replacement focused on restoring mobility, precision and quality of life.",
     details: [
-      "Joint Replacement Robotic Surgery",
+      "Robotic-Assisted Knee & Hip Joint Replacement",
       "Advanced Knee & Shoulder Arthroscopy",
       "Complex Pelvic & Acetabular Fracture Surgeries",
       "Sports Injury Rehabilitation & Geriatric Bone Care"
     ],
     image: "/assets/departments/orthopaedics-1400w.webp",
-    imageAlt: "Orthopaedic Consultation Suite with Joint Models at Mahajan Hospital Satara",
+    imageAlt: "Orthopaedics & Robotic Joint Replacement Suite at Mahajan Hospital Satara",
     iconName: "Bone"
   },
   {
@@ -345,20 +359,6 @@ export const DEPARTMENTS: DepartmentItem[] = [
     iconName: "Scan"
   },
   {
-    id: "gynaecology",
-    name: "Gynaecology",
-    tagline: "Comprehensive care for every stage of womanhood",
-    description: "Compassionate women's health services encompassing routine wellness, maternal consultations, and minimally invasive gynaecologic procedures.",
-    details: [
-      "Comprehensive Obstetric & Antenatal Monitoring",
-      "Laparoscopic & Hysteroscopic Gynaecologic Surgery",
-      "Menopause & Hormonal Disorder Management",
-      "Cervical Screening & Preventive Care"
-    ],
-    image: "",
-    iconName: "Heart"
-  },
-  {
     id: "faciomaxillary-surgery",
     name: "Faciomaxillary Surgery",
     tagline: "Specialized facial skeletal trauma & aesthetics",
@@ -371,20 +371,6 @@ export const DEPARTMENTS: DepartmentItem[] = [
     ],
     image: "",
     iconName: "Smile"
-  },
-  {
-    id: "urology",
-    name: "Urology",
-    tagline: "Advanced endourology and kidney stone solutions",
-    description: "Minimally invasive solutions for urinary tract calculi, prostate health, and genitourinary conditions using laser lithotripsy.",
-    details: [
-      "Laser Endoscopic Stone Removal (URS / RIRS / PCNL)",
-      "Prostate Laser Enucleation & TURP",
-      "Stricture Urethra & Reconstructive Urology",
-      "Comprehensive Uro-flowmetry Testing"
-    ],
-    image: "",
-    iconName: "Shield"
   }
 ];
 
@@ -561,7 +547,7 @@ export const WHY_MAHAJAN_POINTS = [
   },
   {
     title: "Multidisciplinary Medical Expertise",
-    description: "Under one roof, 14 specialized medical disciplines collaborate closely to ensure holistic diagnosis and individualized treatment plans."
+    description: "Under one roof, multidisciplinary medical and surgical specialists collaborate closely to ensure holistic diagnosis and individualized treatment plans."
   },
   {
     title: "Patient-Focused Treatment",
@@ -574,5 +560,193 @@ export const WHY_MAHAJAN_POINTS = [
   {
     title: "Continuous Emergency Support",
     description: "A 24/7 casualty desk, on-campus ICU intensivists, digital diagnostics, and emergency surgical readiness guarantee prompt golden hour care."
+  }
+];
+
+/**
+ * Candidate health insurance and TPA logos extracted from third-party reference (nutemahospital.com/img/tpa.jpg).
+ * IMPORTANT: All items remain `verified: false` until hospital management confirms active empanelment
+ * and approves or supplies official high-resolution logo assets.
+ */
+export const INSURANCE_PARTNERS_CANDIDATES: InsurancePartnerItem[] = [
+  {
+    id: "apollo-munich",
+    name: "Apollo Munich",
+    logo: "/assets/insurance/apollo-munich.webp",
+    alt: "Apollo Munich Health Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "127x22px from collage; brand merged with HDFC ERGO Health — verify active tie-up and replace with HD SVG/PNG."
+  },
+  {
+    id: "bajaj-allianz",
+    name: "Bajaj Allianz",
+    logo: "/assets/insurance/bajaj-allianz.webp",
+    alt: "Bajaj Allianz General Insurance logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "122x12px ultra-thin strip; needs official HD asset and hospital empanelment confirmation."
+  },
+  {
+    id: "bharti-axa",
+    name: "Bharti AXA",
+    logo: "/assets/insurance/bharti-axa.webp",
+    alt: "Bharti AXA Insurance logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "88x42px collage crop shows 'life insurance' subtext; requires official General/Health asset and confirmation."
+  },
+  {
+    id: "future-generali",
+    name: "Future Generali",
+    logo: "/assets/insurance/future-generali.webp",
+    alt: "Future Generali Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "121x35px; tagline pixelated at zoom — verify empanelment and replace with HD logo."
+  },
+  {
+    id: "hdfc-ergo",
+    name: "HDFC ERGO",
+    logo: "/assets/insurance/hdfc-ergo.webp",
+    alt: "HDFC ERGO General Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "129x44px; good contrast wordmark, verify empanelment and replace with HD logo."
+  },
+  {
+    id: "icici-lombard",
+    name: "ICICI Lombard",
+    logo: "/assets/insurance/icici-lombard.webp",
+    alt: "ICICI Lombard General Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "124x26px; subtitle faint — verify empanelment and replace with HD logo."
+  },
+  {
+    id: "lt-insurance",
+    name: "L&T Insurance",
+    logo: "/assets/insurance/lt-insurance.webp",
+    alt: "L&T Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "129x42px; L&T General Insurance was acquired by HDFC ERGO — confirm whether active."
+  },
+  {
+    id: "max-bupa",
+    name: "Max Bupa",
+    logo: "/assets/insurance/max-bupa.webp",
+    alt: "Max Bupa Health Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "124x33px; brand renamed Niva Bupa — confirm current brand asset and empanelment."
+  },
+  {
+    id: "national-insurance",
+    name: "National Insurance",
+    logo: "/assets/insurance/national-insurance.webp",
+    alt: "National Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "130x44px; Hindi subtext faint — confirm empanelment and replace with official HD asset."
+  },
+  {
+    id: "reliance-general",
+    name: "Reliance General Insurance",
+    logo: "/assets/insurance/reliance-general.webp",
+    alt: "Reliance General Insurance logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "129x30px collage tile actually says 'RELIANCE Life Insurance' — must replace with official General Insurance logo if empanelled."
+  },
+  {
+    id: "religare-health",
+    name: "Religare Health Insurance",
+    logo: "/assets/insurance/religare-health.webp",
+    alt: "Religare Health Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "123x18px; rebranded to Care Health Insurance — confirm current asset and empanelment."
+  },
+  {
+    id: "united-india",
+    name: "United India Insurance",
+    logo: "/assets/insurance/united-india.webp",
+    alt: "United India Insurance logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "134x46px; fine Hindi/English lettering blurred — requires official HD logo."
+  },
+  {
+    id: "new-india-assurance",
+    name: "The New India Assurance",
+    logo: "/assets/insurance/new-india-assurance.webp",
+    alt: "The New India Assurance logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "126x42px (duplicate round seal variant deduplicated); banner text blurry — requires official HD logo."
+  },
+  {
+    id: "star-health",
+    name: "Star Health Insurance",
+    logo: "/assets/insurance/star-health.webp",
+    alt: "Star Health Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "134x57px; tagline faint — confirm empanelment and replace with HD asset."
+  },
+  {
+    id: "oriental-insurance",
+    name: "Oriental Insurance",
+    logo: "/assets/insurance/oriental-insurance.webp",
+    alt: "Oriental Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "125x31px; round emblem slightly pixelated — confirm empanelment and replace with HD asset."
+  },
+  {
+    id: "cholamandalam",
+    name: "Cholamandalam",
+    logo: "/assets/insurance/cholamandalam.webp",
+    alt: "Cholamandalam MS General Insurance logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "72x38px; too small and blurry at display size — requires official HD logo."
+  },
+  {
+    id: "cigna-ttk",
+    name: "Cigna TTK",
+    logo: "/assets/insurance/cigna-ttk.webp",
+    alt: "Cigna TTK Health Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "117x28px; rebranded to ManipalCigna — confirm active tie-up and current logo."
+  },
+  {
+    id: "tata-aig",
+    name: "Tata AIG",
+    logo: "/assets/insurance/tata-aig.webp",
+    alt: "Tata AIG General Insurance logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "50x40px; far too low-res (blurred tagline) — requires official HD logo."
+  },
+  {
+    id: "icici-prudential",
+    name: "ICICI Prudential",
+    logo: "/assets/insurance/icici-prudential.webp",
+    alt: "ICICI Prudential logo",
+    verified: false,
+    qualityStatus: "needs_hq_replacement",
+    auditNote: "121x22px; visible JPEG artifacts and Life Insurance product — confirm & replace with HD asset."
+  },
+  {
+    id: "iffco-tokio",
+    name: "IFFCO-TOKIO",
+    logo: "/assets/insurance/iffco-tokio.webp",
+    alt: "IFFCO-TOKIO General Insurance logo",
+    verified: false,
+    qualityStatus: "preview_extracted",
+    auditNote: "123x44px; good contrast block — confirm empanelment and replace with HD asset."
   }
 ];

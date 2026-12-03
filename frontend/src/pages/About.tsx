@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { HOSPITAL_HIGHLIGHTS, HOSPITAL_GALLERY } from '../config/hospitalData';
 import { ResponsiveImage } from '../components/ResponsiveImage';
+import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const About: React.FC = () => {
   const values = [
@@ -36,37 +37,38 @@ export const About: React.FC = () => {
   ];
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-white min-h-screen">
-      {/* Header Banner */}
-      <section className="relative py-16 sm:py-24 bg-hospital-navy text-white overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-25">
-          <ResponsiveImage
-            src="/assets/hospital/hospital-building-1400w.webp"
-            alt="Mahajan Multispecialist Hospital Building Exterior Satara"
-            className="w-full h-full object-cover [object-position:center_30%]"
-            priority
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-hospital-navy/80" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-sky-300 border border-white/15 mb-4">
+    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
+      {/* Light Healthcare Header Banner */}
+      <section className="relative py-16 sm:py-24 border-b border-hospital-border overflow-hidden">
+        <MedicalSectionBackground variant="wave" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
               Institutional Profile
             </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
               A commitment to clinical excellence in Satara.
             </h1>
-            <p className="mt-6 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+            <p className="mt-6 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
               Mahajan Multispecialist Hospital was established to provide the citizens of Satara and surrounding regions with international-calibre tertiary medical care, multidisciplinary surgical prowess, and compassionate bedside vigilance.
             </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[3/2] rounded-2xl overflow-hidden healthcare-card">
+              <ResponsiveImage
+                src="/assets/hospital/hospital-building-1400w.webp"
+                alt="Mahajan Multispecialist Hospital Building Exterior Satara"
+                className="w-full h-full object-cover [object-position:center_30%]"
+                priority
+                sizes="(max-width: 1024px) 100vw, 520px"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* Verified Highlights Strip */}
-      <section className="bg-hospital-soft py-12 border-b border-hospital-border">
+      <section className="bg-white py-12 border-b border-hospital-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {HOSPITAL_HIGHLIGHTS.map((item, idx) => (
@@ -100,7 +102,7 @@ export const About: React.FC = () => {
               Founded at Powai Naka, Mahajan Multispecialist Hospital has emerged as a cornerstone of advanced orthopaedics, emergency trauma management, and critical care in Maharashtra. Recognizing that patients previously had to travel to larger metros for complex joint reconstructions or neuro-trauma stabilization, the hospital brought cutting-edge medical technologies directly to Satara.
             </p>
             <p className="text-sm sm:text-base text-hospital-slate leading-relaxed">
-              Today, with robotic joint replacement platforms, laminar airflow modular operating suites, a 24/7 trauma casualty, and a dedicated team of over 15 medical specialists across 14 departments, we deliver seamless treatment from emergency triage to rehabilitation.
+              Today, with robotic joint replacement platforms, laminar airflow modular operating suites, a 24/7 trauma casualty, and our team of medical specialists across multidisciplinary departments, we deliver seamless treatment from emergency triage to rehabilitation.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-3">
@@ -197,20 +199,21 @@ export const About: React.FC = () => {
       </section>
 
       {/* Call to action strip */}
-      <section className="py-16 bg-hospital-navy text-white text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+      <section className="py-16 bg-white border-t border-hospital-border text-center relative overflow-hidden">
+        <MedicalSectionBackground variant="ice" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-hospital-navy">
             Consult our medical specialists in Satara.
           </h2>
-          <p className="mt-3 text-sm text-slate-300 max-w-xl mx-auto">
+          <p className="mt-3 text-sm text-hospital-slate max-w-xl mx-auto">
             Our outpatient departments are open Monday to Saturday from 9 AM to 8 PM, with continuous 24/7 emergency casualty readiness.
           </p>
           <div className="mt-8">
             <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-hospital-navy font-semibold text-xs uppercase tracking-wider hover:bg-slate-100 transition-colors shadow-floating"
+              to="/contact#appointment-enquiry"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#4C2A75] hover:bg-[#3D1F5F] text-white font-semibold text-xs uppercase tracking-wider transition-colors shadow-subtle"
             >
-              <span>Schedule a Consultation</span>
+              <span>Book an Appointment</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

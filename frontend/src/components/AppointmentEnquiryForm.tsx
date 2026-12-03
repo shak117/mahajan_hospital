@@ -98,7 +98,7 @@ export const AppointmentEnquiryForm: React.FC<AppointmentEnquiryFormProps> = ({
   idPrefix = 'appt',
 }) => {
   const resolveDefaultDepartment = (dept?: string) => {
-    if (!dept) return 'Orthopaedics';
+    if (!dept) return 'Orthopaedics & Robotic Joint Replacement';
     const match = DEPARTMENTS.find((d) => d.name.toLowerCase() === dept.toLowerCase() || d.id === dept);
     return match ? match.name : dept;
   };

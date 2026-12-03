@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
 import { FACILITIES } from '../config/hospitalData';
 import { ResponsiveImage } from '../components/ResponsiveImage';
+import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const FacilitiesSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -50,8 +51,9 @@ export const FacilitiesSection: React.FC = () => {
   ];
 
   return (
-    <section id="facilities-section" className="py-24 sm:py-32 bg-hospital-soft border-t border-hospital-border relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="facilities-section" className="py-24 sm:py-32 border-t border-hospital-border relative overflow-hidden">
+      <MedicalSectionBackground variant="clean" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-16 sm:mb-20">
           <p className="text-xs uppercase tracking-widest text-hospital-accent font-semibold mb-3">
@@ -122,7 +124,7 @@ export const FacilitiesSection: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
               <h3 className="text-xl sm:text-2xl font-bold text-hospital-navy tracking-tight">
-                All {FACILITIES.length} Specialized Hospital Facilities
+                Specialized Hospital Facilities
               </h3>
               <p className="text-xs text-hospital-slate mt-1">
                 Verified hospital infrastructure active at our Satara premises
@@ -149,7 +151,7 @@ export const FacilitiesSection: React.FC = () => {
 
           {/* Grid of all facilities */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredFacilities.map((fac, idx) => (
+            {filteredFacilities.map((fac) => (
               <div
                 key={fac.id}
                 className="p-5 rounded-xl border border-hospital-border bg-white hover:border-hospital-navy/30 transition-all flex flex-col justify-between"
@@ -157,7 +159,6 @@ export const FacilitiesSection: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between text-[11px] text-hospital-muted font-medium mb-2">
                     <span className="uppercase tracking-wider font-semibold">{fac.category}</span>
-                    <span className="font-mono">#{String(idx + 1).padStart(2, '0')}</span>
                   </div>
                   <h4 className="text-base font-bold text-hospital-navy tracking-tight">
                     {fac.name}

@@ -129,30 +129,30 @@ export const Navbar: React.FC<NavbarProps> = () => {
         {/* Navbar Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 sm:h-22 md:h-24">
-            {/* Logo: Original Mahajan Hospital Logo with increased size and clear visibility */}
+            {/* Logo: Consistent canonical hospital logo asset */}
             <Link
               to="/"
               className="flex items-center shrink-0 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#58327E] rounded-xl"
             >
               <img
-                src="/images/mahajan-logo-header.png"
-                alt="Mahajan Multispecialist Hospital Logo"
+                src={HOSPITAL_INFO.branding.logoUrl}
+                alt={HOSPITAL_INFO.branding.logoAlt}
                 className="h-14 sm:h-16 md:h-20 w-auto object-contain transition-transform duration-300 hover:scale-[1.01]"
               />
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-3">
+            <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2">
               {navLinks.map((link) => {
-                const isActive = location.pathname === link.path;
+                const isActive = location.pathname === link.path || (link.path === '/departments' && location.pathname.startsWith('/departments/'));
                 return (
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`relative px-3.5 py-2 text-sm font-semibold transition-all duration-200 ${
+                    className={`relative whitespace-nowrap px-3 py-2 text-sm font-semibold transition-all duration-200 ${
                       isActive
                         ? 'text-[#58327E] font-bold'
-                        : 'text-[#17212B] hover:text-[#58327E]'
+                        : 'text-[#142F46] hover:text-[#58327E]'
                     }`}
                   >
                     <span>{link.label}</span>
@@ -166,23 +166,23 @@ export const Navbar: React.FC<NavbarProps> = () => {
             </nav>
 
             {/* Right Action Buttons */}
-            <div className="hidden sm:flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-3 shrink-0">
               {/* 24/7 Emergency Indicator */}
               <a
                 href={`tel:${HOSPITAL_INFO.contact.emergencyPhoneClean}`}
-                className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
+                className="hidden xl:flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
                 title="24/7 Emergency Casualty"
               >
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
                 <span className="tracking-wide">24/7: 02162 232299</span>
               </a>
 
               {/* Book Appointment Button routing into customized WhatsApp Enquiry flow */}
               <Link
                 to="/contact#appointment-enquiry"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4C2A75] hover:bg-[#3D1F5F] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all duration-200 active:scale-95"
+                className="inline-flex items-center gap-2 whitespace-nowrap px-5 py-2.5 rounded-full bg-[#4C2A75] hover:bg-[#3D1F5F] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all duration-200 active:scale-95"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-400" />
+                <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Book an Appointment</span>
               </Link>
             </div>
@@ -224,8 +224,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                 <img
-                  src="/images/mahajan-logo-header.png"
-                  alt="Mahajan Hospital"
+                  src={HOSPITAL_INFO.branding.logoUrl}
+                  alt={HOSPITAL_INFO.branding.logoAlt}
                   className="h-12 w-auto object-contain"
                 />
                 <button

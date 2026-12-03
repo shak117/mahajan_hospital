@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Shield, HeartPulse, Award, ArrowRight } from 'lucide-react';
 import { HOSPITAL_INFO } from '../config/hospitalData';
 import { ResponsiveImage } from '../components/ResponsiveImage';
+import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const IntroductionSection: React.FC = () => {
   const pillars = [
@@ -47,8 +48,9 @@ export const IntroductionSection: React.FC = () => {
   ];
 
   return (
-    <section id="introduction-section" className="py-24 sm:py-32 bg-hospital-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="introduction-section" className="py-24 sm:py-32 relative overflow-hidden border-t border-hospital-border">
+      <MedicalSectionBackground variant="wave" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Large Editorial Headline */}
         <div className="max-w-3xl mb-16 sm:mb-20">
           <p className="text-xs uppercase tracking-widest text-hospital-accent font-semibold mb-3">
@@ -115,7 +117,7 @@ export const IntroductionSection: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="p-5 rounded-xl border border-hospital-border/80 bg-hospital-soft/40 hover:bg-hospital-soft transition-all duration-200"
+                    className="p-5 rounded-xl healthcare-card hover:border-sky-300/70 transition-all duration-200"
                   >
                     <div className="flex items-start gap-4">
                       <div className="p-2.5 rounded-lg bg-hospital-navy text-white shrink-0 mt-0.5">

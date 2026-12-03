@@ -1,0 +1,14 @@
+{
+  "name": "mahajan-hospital-chatbot-api",
+  "version": "1.0.0",
+  "description": "Lightweight rules-based serverless chatbot API for Mahajan Multispecialist Hospital, Satara (Vercel Functions).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node --test tests/chatbot.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

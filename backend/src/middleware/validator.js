@@ -47,10 +47,10 @@ export const validateAppointmentInput = (req, res, next) => {
     errors.push('Please provide a valid email address.');
   }
 
-  // Department validation
+  // Active Department reference list
   const validDepartments = [
     'Trauma & Emergency',
-    'Orthopaedics',
+    'Orthopaedics & Robotic Joint Replacement',
     'Dermatology & Cosmetology',
     'Anaesthesia & Pain Management',
     'Neurosurgery – Brain & Spine',
@@ -60,9 +60,7 @@ export const validateAppointmentInput = (req, res, next) => {
     'Vascular Surgery',
     'Pathology',
     'Radiology',
-    'Gynaecology',
     'Faciomaxillary Surgery',
-    'Urology',
     'General OPD / Consultation'
   ];
 

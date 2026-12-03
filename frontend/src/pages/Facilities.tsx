@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, ArrowRight, Building2 } from 'lucide-react';
 import { FACILITIES } from '../config/hospitalData';
 import { ResponsiveImage } from '../components/ResponsiveImage';
+import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const Facilities: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('All');
@@ -15,19 +16,20 @@ export const Facilities: React.FC = () => {
     : FACILITIES.filter(f => f.category === activeTab);
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-white min-h-screen">
-      {/* Header Banner */}
-      <section className="py-16 sm:py-20 bg-hospital-navy text-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
+      {/* Light Healthcare Header Banner */}
+      <section className="py-16 sm:py-20 border-b border-hospital-border relative overflow-hidden">
+        <MedicalSectionBackground variant="wave" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-sky-300 border border-white/15 mb-4">
-              Infrastructure & Technology
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
+              Infrastructure &amp; Technology
             </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-              Hospital Facilities & Services.
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
+              Hospital Facilities &amp; Services.
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-              Engineered for patient safety, clinical precision, and comfortable recovery. All {FACILITIES.length} verified hospital facilities operating at our Powai Naka campus.
+            <p className="mt-4 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
+              Engineered for patient safety, clinical precision, and comfortable recovery across our Powai Naka campus.
             </p>
           </div>
         </div>
@@ -52,10 +54,6 @@ export const Facilities: React.FC = () => {
                 </button>
               ))}
             </div>
-
-            <span className="text-xs text-hospital-muted font-medium">
-              Showing {filtered.length} of {FACILITIES.length} facilities
-            </span>
           </div>
         </div>
       </section>

@@ -3,11 +3,13 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Award, CheckCircle, ArrowRight } from 'lucide-react';
 import { DIRECTORS } from '../config/hospitalData';
+import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const DirectorsSection: React.FC = () => {
   return (
-    <section id="directors-section" className="py-24 sm:py-32 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="directors-section" className="py-24 sm:py-32 border-t border-hospital-border relative overflow-hidden">
+      <MedicalSectionBackground variant="wave" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-16 sm:mb-20">
           <p className="text-xs uppercase tracking-widest text-hospital-accent font-semibold mb-3">
@@ -39,7 +41,7 @@ export const DirectorsSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
-                className="rounded-3xl border border-hospital-border bg-hospital-soft/40 overflow-hidden flex flex-col justify-between hover:border-hospital-navy/20 transition-all duration-300"
+                className="rounded-3xl healthcare-card overflow-hidden flex flex-col justify-between hover:border-sky-300/80 transition-all duration-300"
               >
                 {/* Authentic Portrait when provided; Clean Typographic Architectural Header when no portrait asset is supplied */}
                 {director.image ? (
@@ -121,7 +123,7 @@ export const DirectorsSection: React.FC = () => {
                   <div className="mt-8 pt-4 border-t border-hospital-border flex items-center justify-between gap-4">
                     <Link
                       to={`/contact?department=${encodeURIComponent(
-                        index === 0 ? 'Orthopaedics' : 'Anaesthesia & Pain Management'
+                        index === 0 ? 'Orthopaedics & Robotic Joint Replacement' : 'Anaesthesia & Pain Management'
                       )}#appointment-enquiry`}
                       className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-hospital-navy hover:text-hospital-accent transition-colors"
                     >

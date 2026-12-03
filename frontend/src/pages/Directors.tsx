@@ -2,24 +2,26 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Award, CheckCircle2, Calendar, Phone, Stethoscope } from 'lucide-react';
 import { DIRECTORS, HOSPITAL_INFO } from '../config/hospitalData';
+import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const Directors: React.FC = () => {
   const drAbhishek = DIRECTORS[0];
   const drMugdha = DIRECTORS[1];
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-white min-h-screen">
-      {/* Header Banner */}
-      <section className="py-16 sm:py-20 bg-hospital-navy text-white relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
+      {/* Light Healthcare Header Banner */}
+      <section className="py-16 sm:py-20 border-b border-hospital-border relative overflow-hidden">
+        <MedicalSectionBackground variant="wave" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-sky-300 border border-white/15 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
               Executive Leadership
             </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
               Clinical Leadership &amp; Governance.
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+            <p className="mt-4 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
               Mahajan Multispecialist Hospital is directed by internationally credentialed surgical and critical care specialists committed to bringing world-class healthcare to Satara.
             </p>
           </div>
@@ -76,7 +78,7 @@ export const Directors: React.FC = () => {
                     <span>Call OPD Desk</span>
                   </a>
                   <Link
-                    to="/contact?department=Orthopaedics#appointment-enquiry"
+                    to="/contact?department=Orthopaedics%20%26%20Robotic%20Joint%20Replacement#appointment-enquiry"
                     className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-hospital-accent hover:underline"
                   >
                     <Calendar className="w-3.5 h-3.5" />
@@ -146,7 +148,7 @@ export const Directors: React.FC = () => {
 
             <div className="pt-4 border-t border-hospital-border">
               <Link
-                to="/contact?department=Orthopaedics#appointment-enquiry"
+                to="/contact?department=Orthopaedics%20%26%20Robotic%20Joint%20Replacement#appointment-enquiry"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-hospital-navy text-white text-xs uppercase tracking-wider font-semibold hover:bg-hospital-charcoal transition-colors"
               >
                 <Stethoscope className="w-4 h-4 text-sky-400" />

@@ -9,16 +9,18 @@ export default {
       colors: {
         hospital: {
           white: "#FFFFFF",
-          soft: "#F5F6F7",
-          navy: "#102A43",
-          muted: "#627D98",
-          charcoal: "#17212B",
-          light: "#E8EDF1",
-          accent: "#0284C7", // sparingly used medical blue accent
+          soft: "#F7F9FC",
+          ice: "#DCEFFA",
+          navy: "#142F46",
+          muted: "#64788A",
+          charcoal: "#142F46",
+          light: "#EDF4FA",
+          accent: "#0284C7", // medical blue accent
           "accent-dark": "#0369A1",
-          slate: "#334E68",
+          purple: "#4C2A75",
+          slate: "#4D6478",
           card: "#FFFFFF",
-          border: "#E2E8F0"
+          border: "#E4EAF0"
         }
       },
       fontFamily: {

@@ -3,11 +3,13 @@ import { MapPin, Phone, Mail, AlertCircle } from 'lucide-react';
 import { HOSPITAL_INFO } from '../config/hospitalData';
 import { AppointmentEnquiryForm } from '../components/AppointmentEnquiryForm';
 import { ResponsiveImage } from '../components/ResponsiveImage';
+import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const ContactSection: React.FC = () => {
   return (
-    <section id="contact-section" className="py-24 sm:py-32 bg-hospital-soft relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact-section" className="py-24 sm:py-32 border-t border-hospital-border relative overflow-hidden">
+      <MedicalSectionBackground variant="wave" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-16 sm:mb-20">
           <p className="text-xs uppercase tracking-widest text-hospital-accent font-semibold mb-3">

@@ -48,7 +48,7 @@ testServer.listen(TEST_PORT, async () => {
         full_name: 'Anand Shinde',
         phone: '9822012345',
         email: 'anand.shinde@example.com',
-        department: 'Orthopaedics',
+        department: 'Orthopaedics & Robotic Joint Replacement',
         preferred_date: '2026-12-01',
         message: 'Knee joint consultation regarding arthroscopy.'
       })
