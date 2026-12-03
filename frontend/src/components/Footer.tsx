@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ShieldCheck, ArrowUpRight, Instagram } from 'lucide-react';
 import { HOSPITAL_INFO, DEPARTMENTS } from '../config/hospitalData';
 
 export const Footer: React.FC = () => {
@@ -35,11 +35,33 @@ export const Footer: React.FC = () => {
               Advancing healthcare through surgical precision, robotic innovations, and compassionate patient-first medical treatment in Satara, Maharashtra.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
                 <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
                 <span>Ethical & Multidisciplinary Healthcare</span>
               </div>
+
+              {HOSPITAL_INFO.contact.instagramUrl ? (
+                <a
+                  href={HOSPITAL_INFO.contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Mahajan Multispecialist Hospital on Instagram"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-pink-300" aria-hidden="true" />
+                  <span>Instagram</span>
+                </a>
+              ) : (
+                <span
+                  aria-label="Official Instagram profile link pending confirmation"
+                  title="Official Mahajan Hospital Instagram URL pending confirmation"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-400"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                  <span>Instagram (URL pending)</span>
+                </span>
+              )}
             </div>
           </div>
 

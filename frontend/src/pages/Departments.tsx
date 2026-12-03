@@ -17,36 +17,22 @@ export const Departments: React.FC = () => {
   );
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
-      {/* Light Healthcare Header Banner */}
-      <section className="py-16 sm:py-20 border-b border-hospital-border relative overflow-hidden">
-        <MedicalSectionBackground variant="wave" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
-              Comprehensive Medical Scope
-            </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
-              Specialized Medical Departments.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
-              From round-the-clock emergency casualty and robotic joint restoration to laparoscopic surgery, clinical dermatology, and diagnostic imaging.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Search Bar */}
-      <section className="py-8 bg-white border-b border-hospital-border">
+    <div className="pt-20 sm:pt-24 pb-20 bg-hospital-soft min-h-screen">
+      {/* Slim Page Title & Search Bar */}
+      <section className="py-4 sm:py-5 bg-white/90 border-b border-hospital-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="relative w-full sm:max-w-lg">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-hospital-navy">
+              Our Departments
+            </h1>
+            <div className="relative w-full md:w-80 lg:w-96 shrink-0">
               <Search className="w-4 h-4 text-hospital-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search speciality (e.g. Orthopaedics & Robotic Joint Replacement, Trauma)..."
+                placeholder="Search speciality (e.g. Orthopaedics, Trauma)..."
+                aria-label="Search medical departments"
                 className="w-full pl-10 pr-4 py-2.5 rounded-full border border-hospital-border bg-hospital-soft text-xs sm:text-sm text-hospital-navy focus:outline-none focus:ring-2 focus:ring-hospital-accent focus:bg-white transition-colors"
               />
             </div>
@@ -54,8 +40,8 @@ export const Departments: React.FC = () => {
         </div>
       </section>
 
-      {/* Departments Grid */}
-      <section className="py-16 relative overflow-hidden">
+      {/* Departments Grid — immediately visible */}
+      <section className="py-8 sm:py-10 relative overflow-hidden">
         <MedicalSectionBackground variant="crosses" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

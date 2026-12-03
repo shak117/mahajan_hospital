@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -24,6 +25,7 @@ interface ChatMessage {
 }
 
 const MAX_INPUT_LENGTH = 500;
+const MOBILE_BREAKPOINT_PX = 640;
 
 const QUICK_ACTIONS: Array<{ label: string; prompt: string }> = [
   { label: 'Explore Departments', prompt: 'What departments are available?' },
@@ -61,6 +63,7 @@ export const HospitalChatbot: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>(() => [createWelcomeMessage()]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [mobileViewportHeight, setMobileViewportHeight] = useState<number | null>(null);
 
   const launcherRef = useRef<HTMLButtonElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -78,6 +81,38 @@ export const HospitalChatbot: React.FC = () => {
       return () => window.clearTimeout(timer);
     }
     return undefined;
+  }, [isOpen]);
+
+  // Lock background page scroll only when open on mobile viewports & adapt cleanly to software keyboards
+  useEffect(() => {
+    if (!isOpen) {
+      setMobileViewportHeight(null);
+      return undefined;
+    }
+
+    const applyResponsiveViewportState = () => {
+      const isMobile = window.innerWidth < MOBILE_BREAKPOINT_PX;
+      if (isMobile) {
+        document.body.style.overflow = 'hidden';
+        const vv = window.visualViewport;
+        setMobileViewportHeight(vv ? Math.round(vv.height) : window.innerHeight);
+      } else {
+        document.body.style.overflow = '';
+        setMobileViewportHeight(null);
+      }
+    };
+
+    applyResponsiveViewportState();
+
+    const vv = window.visualViewport;
+    window.addEventListener('resize', applyResponsiveViewportState);
+    vv?.addEventListener('resize', applyResponsiveViewportState);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('resize', applyResponsiveViewportState);
+      vv?.removeEventListener('resize', applyResponsiveViewportState);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -195,8 +230,24 @@ export const HospitalChatbot: React.FC = () => {
     void submitQuery(inputValue);
   };
 
-  return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 font-sans">
+  const handleInputFocus = () => {
+    window.setTimeout(() => {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, 180);
+  };
+
+  // Compute safe mobile bottom-sheet max height when virtual keyboard resizes visualViewport
+  const mobileHeightStyle =
+    mobileViewportHeight !== null
+      ? {
+          height: `${Math.min(Math.round(mobileViewportHeight * 0.88), mobileViewportHeight - 16)}px`,
+          maxHeight: `${mobileViewportHeight - 16}px`,
+        }
+      : undefined;
+
+  const widgetContent = (
+    <>
+      {/* Fixed Bottom-Right Floating Launcher */}
       {!isOpen && (
         <button
           ref={launcherRef}
@@ -204,29 +255,45 @@ export const HospitalChatbot: React.FC = () => {
           onClick={() => setIsOpen(true)}
           aria-label="Open Mahajan Hospital Assistant"
           aria-expanded={false}
-          className="group inline-flex items-center gap-2.5 rounded-full bg-hospital-navy text-white pl-4 pr-5 py-3 shadow-floating border border-white/15 hover:bg-hospital-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-hospital-accent focus-visible:ring-offset-2 transition-colors duration-200"
+          className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[60] font-sans group inline-flex items-center gap-2.5 rounded-full bg-hospital-navy text-white pl-3.5 pr-4 py-2.5 shadow-floating border border-white/15 hover:bg-hospital-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-hospital-accent focus-visible:ring-offset-2 transition-colors duration-200"
         >
           <span className="w-8 h-8 rounded-full bg-hospital-ice/20 border border-white/15 flex items-center justify-center shrink-0">
             <MessageSquare className="w-4 h-4 text-sky-200" aria-hidden="true" />
           </span>
           <span className="text-left leading-tight">
             <span className="block text-xs font-semibold tracking-wide">Hospital Assistant</span>
-            <span className="block text-[10px] text-sky-200/90">Departments • Appointments</span>
+            <span className="hidden sm:block text-[10px] text-sky-200/90">Departments • Enquiry</span>
           </span>
         </button>
       )}
 
+      {/* Mobile Dimmed Backdrop */}
+      {isOpen && (
+        <div
+          className="sm:hidden fixed inset-0 z-[55] bg-hospital-navy/40 backdrop-blur-[1px]"
+          onClick={handleClose}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Floating Overlay (Desktop) / Bottom Sheet (Mobile) */}
       {isOpen && (
         <section
           role="dialog"
           aria-modal="false"
           aria-labelledby={dialogTitleId}
-          className="fixed inset-x-3 bottom-3 sm:static sm:w-[390px] max-w-full h-[min(82dvh,590px)] sm:h-[580px] rounded-2xl bg-white border border-hospital-border shadow-floating flex flex-col overflow-hidden"
+          style={mobileHeightStyle}
+          className="fixed inset-x-1.5 bottom-0 sm:inset-auto sm:bottom-6 sm:right-6 z-[60] font-sans w-auto sm:w-[400px] max-w-full h-[86dvh] max-h-[88dvh] sm:h-[min(580px,75vh)] sm:max-h-[min(620px,75vh)] rounded-t-3xl sm:rounded-2xl bg-white border border-hospital-border shadow-floating flex flex-col overflow-hidden"
         >
-          {/* Header */}
-          <header className="px-4 py-3.5 bg-gradient-to-r from-hospital-navy via-[#183854] to-hospital-navy text-white flex items-center justify-between gap-3 shrink-0 border-b border-hospital-border">
+          {/* Compact Drag Handle on Mobile Bottom Sheet */}
+          <div className="sm:hidden bg-hospital-navy pt-2 flex justify-center shrink-0">
+            <span className="w-10 h-1 rounded-full bg-white/30" aria-hidden="true" />
+          </div>
+
+          {/* Compact Branded Header */}
+          <header className="px-4 py-3 bg-gradient-to-r from-hospital-navy via-[#183854] to-hospital-navy text-white flex items-center justify-between gap-2.5 shrink-0 border-b border-hospital-border">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-hospital-ice/15 border border-white/15 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-hospital-ice/15 border border-white/15 flex items-center justify-center shrink-0">
                 <Stethoscope className="w-4 h-4 text-sky-200" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -262,11 +329,11 @@ export const HospitalChatbot: React.FC = () => {
             </div>
           </header>
 
-          {/* Medical Safety Banner */}
-          <div className="px-4 py-2 bg-hospital-ice/55 border-b border-hospital-border flex items-center gap-2 text-[11px] text-hospital-navy leading-snug shrink-0">
+          {/* Compact Medical Safety Banner */}
+          <div className="px-4 py-1.5 bg-hospital-ice/55 border-b border-hospital-border flex items-center gap-2 text-[11px] text-hospital-navy leading-snug shrink-0">
             <ShieldAlert className="w-3.5 h-3.5 text-hospital-accent shrink-0" aria-hidden="true" />
-            <span>
-              Administrative guide only — not medical advice. Emergency:{' '}
+            <span className="truncate sm:whitespace-normal">
+              Admin info only — Emergency:{' '}
               <a
                 href={`tel:${HOSPITAL_INFO.contact.emergencyPhoneClean}`}
                 className="font-bold underline hover:text-hospital-accent-dark"
@@ -276,9 +343,9 @@ export const HospitalChatbot: React.FC = () => {
             </span>
           </div>
 
-          {/* Scrollable Message Thread */}
+          {/* Independently Scrollable Message Thread */}
           <div
-            className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-hospital-soft/60"
+            className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 py-3.5 space-y-3.5 bg-hospital-soft/60"
             aria-live="polite"
           >
             {messages.map((msg) => {
@@ -300,7 +367,7 @@ export const HospitalChatbot: React.FC = () => {
                     <p className="whitespace-pre-line break-words">{msg.text}</p>
 
                     {!isUser && msg.actions && msg.actions.length > 0 && (
-                      <div className="mt-3 pt-2.5 border-t border-hospital-border/80 flex flex-wrap gap-1.5">
+                      <div className="mt-2.5 pt-2.5 border-t border-hospital-border/80 flex flex-wrap gap-1.5">
                         {msg.actions.map((action) => (
                           <button
                             key={`${msg.id}-${action.label}`}
@@ -338,7 +405,7 @@ export const HospitalChatbot: React.FC = () => {
 
             {isLoading && (
               <div className="flex items-start" role="status" aria-label="Loading reply">
-                <div className="rounded-2xl rounded-bl-sm bg-white border border-hospital-border px-4 py-3 shadow-subtle inline-flex items-center gap-1.5">
+                <div className="rounded-2xl rounded-bl-sm bg-white border border-hospital-border px-4 py-2.5 shadow-subtle inline-flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-hospital-accent animate-bounce [animation-delay:-0.2s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-hospital-accent animate-bounce [animation-delay:-0.1s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-hospital-accent animate-bounce" />
@@ -349,19 +416,19 @@ export const HospitalChatbot: React.FC = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Quick Actions */}
+          {/* Quick Actions — single horizontally scrollable row on mobile so input bar & messages keep space */}
           <div
             aria-label="Quick hospital topics"
             className="px-3 py-2 bg-white border-t border-hospital-border shrink-0"
           >
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5 sm:pb-0">
               {QUICK_ACTIONS.map((qa) => (
                 <button
                   key={qa.label}
                   type="button"
                   disabled={isLoading}
                   onClick={() => void submitQuery(qa.prompt)}
-                  className="px-2.5 py-1 rounded-full bg-hospital-soft border border-hospital-border text-[11px] font-medium text-hospital-navy hover:bg-hospital-ice hover:border-sky-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-hospital-accent disabled:opacity-50 transition-colors"
+                  className="shrink-0 px-2.5 py-1 rounded-full bg-hospital-soft border border-hospital-border text-[11px] font-medium text-hospital-navy hover:bg-hospital-ice hover:border-sky-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-hospital-accent disabled:opacity-50 transition-colors"
                 >
                   {qa.label}
                 </button>
@@ -369,10 +436,10 @@ export const HospitalChatbot: React.FC = () => {
             </div>
           </div>
 
-          {/* Input Bar */}
+          {/* Input Bar with safe-area padding on modern mobile devices */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 bg-white border-t border-hospital-border flex items-center gap-2 shrink-0"
+            className="px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:py-2.5 bg-white border-t border-hospital-border flex items-center gap-2 shrink-0"
           >
             <label htmlFor={inputId} className="sr-only">
               Ask a hospital information question
@@ -383,9 +450,10 @@ export const HospitalChatbot: React.FC = () => {
               type="text"
               value={inputValue}
               maxLength={MAX_INPUT_LENGTH}
+              onFocus={handleInputFocus}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Ask about departments, timings, doctors..."
-              className="flex-1 min-w-0 rounded-full border border-hospital-border bg-hospital-soft/80 px-4 py-2 text-xs sm:text-[13px] text-hospital-navy placeholder:text-hospital-muted focus:outline-none focus:bg-white focus:border-hospital-accent transition-colors"
+              className="flex-1 min-w-0 rounded-full border border-hospital-border bg-hospital-soft/80 px-4 py-2 text-sm sm:text-[13px] text-hospital-navy placeholder:text-hospital-muted focus:outline-none focus:bg-white focus:border-hospital-accent transition-colors"
             />
             <button
               type="submit"
@@ -398,6 +466,12 @@ export const HospitalChatbot: React.FC = () => {
           </form>
         </section>
       )}
-    </div>
+    </>
   );
+
+  if (typeof document === 'undefined') {
+    return widgetContent;
+  }
+
+  return createPortal(widgetContent, document.body);
 };

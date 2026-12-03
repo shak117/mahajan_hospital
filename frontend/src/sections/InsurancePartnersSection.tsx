@@ -15,12 +15,12 @@ export const InsurancePartnersSection: React.FC = () => {
     <section
       id="insurance-partners-section"
       aria-labelledby="insurance-partners-heading"
-      className="py-20 sm:py-28 border-t border-hospital-border relative overflow-hidden"
+      className="py-14 sm:py-20 border-t border-hospital-border relative overflow-hidden"
     >
       <MedicalSectionBackground variant="ice" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
           <p className="text-xs uppercase tracking-widest text-hospital-accent font-semibold mb-3">
             Cashless &amp; Billing Coordination
           </p>
@@ -55,12 +55,12 @@ export const InsurancePartnersSection: React.FC = () => {
                   {verifiedPartners.map((partner) => (
                     <li
                       key={partner.id}
-                      className="w-40 sm:w-48 h-24 rounded-2xl bg-hospital-soft/60 border border-hospital-border/80 px-5 py-4 flex items-center justify-center shrink-0 hover:bg-white hover:shadow-subtle transition-all duration-200"
+                      className="w-40 sm:w-48 h-24 rounded-2xl bg-white border border-hospital-border/80 px-4 py-3 flex items-center justify-center shrink-0 shadow-subtle hover:shadow-premium transition-all duration-200"
                     >
                       <img
                         src={partner.logo}
                         alt={partner.alt}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="max-h-12 max-w-full w-auto h-auto object-contain select-none"
                       />
@@ -73,12 +73,12 @@ export const InsurancePartnersSection: React.FC = () => {
                   {verifiedPartners.map((partner) => (
                     <li
                       key={`dup-${partner.id}`}
-                      className="w-40 sm:w-48 h-24 rounded-2xl bg-hospital-soft/60 border border-hospital-border/80 px-5 py-4 flex items-center justify-center shrink-0"
+                      className="w-40 sm:w-48 h-24 rounded-2xl bg-white border border-hospital-border/80 px-4 py-3 flex items-center justify-center shrink-0 shadow-subtle"
                     >
                       <img
                         src={partner.logo}
                         alt=""
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         className="max-h-12 max-w-full w-auto h-auto object-contain select-none"
                       />

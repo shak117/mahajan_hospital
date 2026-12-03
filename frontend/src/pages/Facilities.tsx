@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, ArrowRight, Building2 } from 'lucide-react';
 import { FACILITIES } from '../config/hospitalData';
 import { ResponsiveImage } from '../components/ResponsiveImage';
-import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const Facilities: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('All');
@@ -16,29 +15,14 @@ export const Facilities: React.FC = () => {
     : FACILITIES.filter(f => f.category === activeTab);
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
-      {/* Light Healthcare Header Banner */}
-      <section className="py-16 sm:py-20 border-b border-hospital-border relative overflow-hidden">
-        <MedicalSectionBackground variant="wave" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
-              Infrastructure &amp; Technology
-            </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
-              Hospital Facilities &amp; Services.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
-              Engineered for patient safety, clinical precision, and comfortable recovery across our Powai Naka campus.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Category Navigation Pills */}
-      <section className="py-6 bg-hospital-soft border-b border-hospital-border sticky top-16 z-20 backdrop-blur-md bg-hospital-soft/90">
+    <div className="pt-20 sm:pt-24 pb-20 bg-hospital-soft min-h-screen">
+      {/* Slim Page Title & Category Filters */}
+      <section className="py-4 sm:py-5 bg-white/90 border-b border-hospital-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-hospital-navy">
+              Hospital Facilities &amp; Services
+            </h1>
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
@@ -47,7 +31,7 @@ export const Facilities: React.FC = () => {
                   className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
                     activeTab === cat
                       ? 'bg-hospital-navy text-white shadow-sm'
-                      : 'bg-white text-hospital-slate hover:bg-slate-100 border border-hospital-border'
+                      : 'bg-hospital-soft text-hospital-slate hover:bg-hospital-ice border border-hospital-border'
                   }`}
                 >
                   {cat}
@@ -58,8 +42,8 @@ export const Facilities: React.FC = () => {
         </div>
       </section>
 
-      {/* Facilities Grid */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Facilities Grid — immediately visible */}
+      <section className="py-8 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map((item, idx) => (
             <motion.div

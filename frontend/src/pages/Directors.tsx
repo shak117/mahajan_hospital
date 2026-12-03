@@ -2,34 +2,18 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Award, CheckCircle2, Calendar, Phone, Stethoscope } from 'lucide-react';
 import { DIRECTORS, HOSPITAL_INFO } from '../config/hospitalData';
-import { MedicalSectionBackground } from '../components/MedicalSectionBackground';
 
 export const Directors: React.FC = () => {
   const drAbhishek = DIRECTORS[0];
   const drMugdha = DIRECTORS[1];
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
-      {/* Light Healthcare Header Banner */}
-      <section className="py-16 sm:py-20 border-b border-hospital-border relative overflow-hidden">
-        <MedicalSectionBackground variant="wave" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
-              Executive Leadership
-            </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
-              Clinical Leadership &amp; Governance.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
-              Mahajan Multispecialist Hospital is directed by internationally credentialed surgical and critical care specialists committed to bringing world-class healthcare to Satara.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Directors Deep Dive */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+    <div className="pt-20 sm:pt-24 pb-20 bg-hospital-soft min-h-screen">
+      {/* Directors Deep Dive — immediately below global header */}
+      <section className="py-6 sm:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-hospital-navy border-b border-hospital-border pb-4">
+          Our Directors
+        </h1>
         {/* Director 1: Dr. Abhishek Suresh Mahajan */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5">

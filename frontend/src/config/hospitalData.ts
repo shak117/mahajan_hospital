@@ -40,7 +40,7 @@ export interface InsurancePartnerItem {
   logo: string;
   alt: string;
   verified: boolean;
-  qualityStatus: 'needs_hq_replacement' | 'preview_extracted';
+  qualityStatus: 'approved' | 'needs_hq_replacement' | 'preview_extracted';
   auditNote: string;
 }
 
@@ -76,7 +76,8 @@ export const HOSPITAL_INFO = {
     emergencyPhoneClean: "02162232299",
     email: "mahajanhealthcare@outlook.com",
     whatsappUrl: "https://wa.me/919075023025?text=Hello%20Mahajan%20Hospital%2C%20I%20would%20like%20to%20enquire%20about%20an%20appointment.",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mahajan+Multispecialist+Hospital+Powai+Naka+Satara"
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mahajan+Multispecialist+Hospital+Powai+Naka+Satara",
+    instagramUrl: "https://www.instagram.com/mahajanhospitalsatara/?hl=en"
   },
   timings: {
     opd: "Monday – Saturday: 9:00 AM – 8:00 PM",
@@ -564,189 +565,142 @@ export const WHY_MAHAJAN_POINTS = [
 ];
 
 /**
- * Candidate health insurance and TPA logos extracted from third-party reference (nutemahospital.com/img/tpa.jpg).
- * IMPORTANT: All items remain `verified: false` until hospital management confirms active empanelment
- * and approves or supplies official high-resolution logo assets.
+ * Approved health insurance and TPA partner logos provided by Mahajan Hospital management.
  */
 export const INSURANCE_PARTNERS_CANDIDATES: InsurancePartnerItem[] = [
   {
-    id: "apollo-munich",
-    name: "Apollo Munich",
-    logo: "/assets/insurance/apollo-munich.webp",
-    alt: "Apollo Munich Health Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "127x22px from collage; brand merged with HDFC ERGO Health — verify active tie-up and replace with HD SVG/PNG."
+    id: "chola-ms",
+    name: "Chola MS General Insurance",
+    logo: "/assets/insurance/approved-chola-ms.webp",
+    alt: "Chola MS General Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
-    id: "bajaj-allianz",
-    name: "Bajaj Allianz",
-    logo: "/assets/insurance/bajaj-allianz.webp",
-    alt: "Bajaj Allianz General Insurance logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "122x12px ultra-thin strip; needs official HD asset and hospital empanelment confirmation."
-  },
-  {
-    id: "bharti-axa",
-    name: "Bharti AXA",
-    logo: "/assets/insurance/bharti-axa.webp",
-    alt: "Bharti AXA Insurance logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "88x42px collage crop shows 'life insurance' subtext; requires official General/Health asset and confirmation."
-  },
-  {
-    id: "future-generali",
-    name: "Future Generali",
-    logo: "/assets/insurance/future-generali.webp",
-    alt: "Future Generali Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "121x35px; tagline pixelated at zoom — verify empanelment and replace with HD logo."
+    id: "manipal-cigna",
+    name: "ManipalCigna Health Insurance",
+    logo: "/assets/insurance/approved-manipal-cigna.webp",
+    alt: "ManipalCigna Health Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
     id: "hdfc-ergo",
-    name: "HDFC ERGO",
-    logo: "/assets/insurance/hdfc-ergo.webp",
+    name: "HDFC ERGO General Insurance",
+    logo: "/assets/insurance/approved-hdfc-ergo.webp",
     alt: "HDFC ERGO General Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "129x44px; good contrast wordmark, verify empanelment and replace with HD logo."
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
     id: "icici-lombard",
-    name: "ICICI Lombard",
-    logo: "/assets/insurance/icici-lombard.webp",
+    name: "ICICI Lombard General Insurance",
+    logo: "/assets/insurance/approved-icici-lombard.webp",
     alt: "ICICI Lombard General Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "124x26px; subtitle faint — verify empanelment and replace with HD logo."
-  },
-  {
-    id: "lt-insurance",
-    name: "L&T Insurance",
-    logo: "/assets/insurance/lt-insurance.webp",
-    alt: "L&T Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "129x42px; L&T General Insurance was acquired by HDFC ERGO — confirm whether active."
-  },
-  {
-    id: "max-bupa",
-    name: "Max Bupa",
-    logo: "/assets/insurance/max-bupa.webp",
-    alt: "Max Bupa Health Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "124x33px; brand renamed Niva Bupa — confirm current brand asset and empanelment."
-  },
-  {
-    id: "national-insurance",
-    name: "National Insurance",
-    logo: "/assets/insurance/national-insurance.webp",
-    alt: "National Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "130x44px; Hindi subtext faint — confirm empanelment and replace with official HD asset."
-  },
-  {
-    id: "reliance-general",
-    name: "Reliance General Insurance",
-    logo: "/assets/insurance/reliance-general.webp",
-    alt: "Reliance General Insurance logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "129x30px collage tile actually says 'RELIANCE Life Insurance' — must replace with official General Insurance logo if empanelled."
-  },
-  {
-    id: "religare-health",
-    name: "Religare Health Insurance",
-    logo: "/assets/insurance/religare-health.webp",
-    alt: "Religare Health Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "123x18px; rebranded to Care Health Insurance — confirm current asset and empanelment."
-  },
-  {
-    id: "united-india",
-    name: "United India Insurance",
-    logo: "/assets/insurance/united-india.webp",
-    alt: "United India Insurance logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "134x46px; fine Hindi/English lettering blurred — requires official HD logo."
-  },
-  {
-    id: "new-india-assurance",
-    name: "The New India Assurance",
-    logo: "/assets/insurance/new-india-assurance.webp",
-    alt: "The New India Assurance logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "126x42px (duplicate round seal variant deduplicated); banner text blurry — requires official HD logo."
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
     id: "star-health",
     name: "Star Health Insurance",
-    logo: "/assets/insurance/star-health.webp",
+    logo: "/assets/insurance/approved-star-health.webp",
     alt: "Star Health Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "134x57px; tagline faint — confirm empanelment and replace with HD asset."
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
-    id: "oriental-insurance",
-    name: "Oriental Insurance",
-    logo: "/assets/insurance/oriental-insurance.webp",
-    alt: "Oriental Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "125x31px; round emblem slightly pixelated — confirm empanelment and replace with HD asset."
+    id: "universal-sompo",
+    name: "Universal Sompo General Insurance",
+    logo: "/assets/insurance/approved-universal-sompo.webp",
+    alt: "Universal Sompo General Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
-    id: "cholamandalam",
-    name: "Cholamandalam",
-    logo: "/assets/insurance/cholamandalam.webp",
-    alt: "Cholamandalam MS General Insurance logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "72x38px; too small and blurry at display size — requires official HD logo."
+    id: "reliance-general",
+    name: "Reliance General Insurance",
+    logo: "/assets/insurance/approved-reliance-general.webp",
+    alt: "Reliance General Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
-    id: "cigna-ttk",
-    name: "Cigna TTK",
-    logo: "/assets/insurance/cigna-ttk.webp",
-    alt: "Cigna TTK Health Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "117x28px; rebranded to ManipalCigna — confirm active tie-up and current logo."
+    id: "future-generali",
+    name: "Future Generali",
+    logo: "/assets/insurance/approved-future-generali.webp",
+    alt: "Future Generali Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
-    id: "tata-aig",
-    name: "Tata AIG",
-    logo: "/assets/insurance/tata-aig.webp",
-    alt: "Tata AIG General Insurance logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "50x40px; far too low-res (blurred tagline) — requires official HD logo."
+    id: "niva-bupa",
+    name: "Niva Bupa Health Insurance",
+    logo: "/assets/insurance/approved-niva-bupa.webp",
+    alt: "Niva Bupa Health Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
-    id: "icici-prudential",
-    name: "ICICI Prudential",
-    logo: "/assets/insurance/icici-prudential.webp",
-    alt: "ICICI Prudential logo",
-    verified: false,
-    qualityStatus: "needs_hq_replacement",
-    auditNote: "121x22px; visible JPEG artifacts and Life Insurance product — confirm & replace with HD asset."
+    id: "liberty-general",
+    name: "Liberty General Insurance",
+    logo: "/assets/insurance/approved-liberty-general.webp",
+    alt: "Liberty General Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   },
   {
     id: "iffco-tokio",
-    name: "IFFCO-TOKIO",
-    logo: "/assets/insurance/iffco-tokio.webp",
+    name: "IFFCO-TOKIO General Insurance",
+    logo: "/assets/insurance/approved-iffco-tokio.webp",
     alt: "IFFCO-TOKIO General Insurance logo",
-    verified: false,
-    qualityStatus: "preview_extracted",
-    auditNote: "123x44px; good contrast block — confirm empanelment and replace with HD asset."
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
+  },
+  {
+    id: "bajaj-allianz",
+    name: "Bajaj Allianz General Insurance",
+    logo: "/assets/insurance/approved-bajaj-allianz.webp",
+    alt: "Bajaj Allianz General Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
+  },
+  {
+    id: "tata-aig",
+    name: "TATA AIG General Insurance",
+    logo: "/assets/insurance/approved-tata-aig.webp",
+    alt: "TATA AIG General Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
+  },
+  {
+    id: "navi-insurance",
+    name: "Navi Insurance",
+    logo: "/assets/insurance/approved-navi-insurance.webp",
+    alt: "Navi Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
+  },
+  {
+    id: "royal-sundaram",
+    name: "Royal Sundaram General Insurance",
+    logo: "/assets/insurance/approved-royal-sundaram.webp",
+    alt: "Royal Sundaram General Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved by Mahajan Hospital management."
   }
 ];

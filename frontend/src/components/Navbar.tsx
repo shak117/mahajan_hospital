@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, PhoneCall, ChevronRight, MessageCircle } from 'lucide-react';
+import { Menu, X, PhoneCall, ChevronRight, MessageCircle, Instagram } from 'lucide-react';
 import { HOSPITAL_INFO } from '../config/hospitalData';
 
 interface NavbarProps {
@@ -166,7 +166,20 @@ export const Navbar: React.FC<NavbarProps> = () => {
             </nav>
 
             {/* Right Action Buttons */}
-            <div className="hidden sm:flex items-center gap-3 shrink-0">
+            <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+              {HOSPITAL_INFO.contact.instagramUrl && (
+                <a
+                  href={HOSPITAL_INFO.contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Mahajan Multispecialist Hospital on Instagram"
+                  title="Mahajan Hospital on Instagram"
+                  className="hidden xl:inline-flex items-center justify-center w-9 h-9 rounded-full border border-hospital-border bg-white/85 text-hospital-navy hover:text-pink-600 hover:border-pink-200 hover:bg-white transition-colors shrink-0"
+                >
+                  <Instagram className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
+
               {/* 24/7 Emergency Indicator */}
               <a
                 href={`tel:${HOSPITAL_INFO.contact.emergencyPhoneClean}`}

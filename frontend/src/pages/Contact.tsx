@@ -92,29 +92,14 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
-      {/* Light Healthcare Header Banner */}
-      <section className="py-16 sm:py-20 border-b border-hospital-border relative overflow-hidden">
-        <MedicalSectionBackground variant="wave" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
-              Patient Care &amp; Coordination
-            </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
-              Contact &amp; Appointment Enquiry.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
-              Connect directly with our hospital desk via WhatsApp Business for specialist consultations, OPD timings, or emergency casualty support in Satara.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-16 relative overflow-hidden">
+    <div className="pt-20 sm:pt-24 pb-20 bg-hospital-soft min-h-screen">
+      {/* Main Content — immediately below global header */}
+      <section className="py-6 sm:py-10 relative overflow-hidden">
         <MedicalSectionBackground variant="crosses" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-hospital-navy mb-6 pb-4 border-b border-hospital-border">
+            Contact &amp; Appointment Enquiry
+          </h1>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Authentic Reception Photo, Direct Coordinates & Map (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">

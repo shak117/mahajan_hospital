@@ -37,67 +37,18 @@ export const About: React.FC = () => {
   ];
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
-      {/* Light Healthcare Header Banner */}
-      <section className="relative py-16 sm:py-24 border-b border-hospital-border overflow-hidden">
-        <MedicalSectionBackground variant="wave" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-hospital-ice/80 text-hospital-navy border border-sky-200/70 mb-4">
-              Institutional Profile
-            </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-hospital-navy leading-tight">
-              A commitment to clinical excellence in Satara.
-            </h1>
-            <p className="mt-6 text-base sm:text-lg text-hospital-slate leading-relaxed max-w-2xl">
-              Mahajan Multispecialist Hospital was established to provide the citizens of Satara and surrounding regions with international-calibre tertiary medical care, multidisciplinary surgical prowess, and compassionate bedside vigilance.
-            </p>
-          </div>
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[3/2] rounded-2xl overflow-hidden healthcare-card">
-              <ResponsiveImage
-                src="/assets/hospital/hospital-building-1400w.webp"
-                alt="Mahajan Multispecialist Hospital Building Exterior Satara"
-                className="w-full h-full object-cover [object-position:center_30%]"
-                priority
-                sizes="(max-width: 1024px) 100vw, 520px"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Verified Highlights Strip */}
-      <section className="bg-white py-12 border-b border-hospital-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {HOSPITAL_HIGHLIGHTS.map((item, idx) => (
-              <div key={idx} className="border-l-2 border-hospital-navy/20 pl-4">
-                <span className="text-3xl sm:text-5xl font-bold text-hospital-navy tracking-tight">
-                  {item.value}
-                </span>
-                <span className="block text-xs sm:text-sm font-bold text-hospital-charcoal mt-1">
-                  {item.label}
-                </span>
-                <span className="block text-[11px] text-hospital-muted mt-0.5">
-                  {item.sublabel}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Narrative Section: Heritage & Philosophy */}
-      <section className="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-6 space-y-6">
+    <div className="pt-20 sm:pt-24 pb-20 bg-hospital-soft min-h-screen">
+      {/* Main About Us Content — immediately below global header */}
+      <section className="py-8 sm:py-10 relative overflow-hidden">
+        <MedicalSectionBackground variant="crosses" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-5">
             <span className="text-xs uppercase tracking-widest text-hospital-accent font-semibold">
-              Our Medical Journey
+              About Mahajan Multispecialist Hospital
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-hospital-navy tracking-tight leading-snug">
+            <h1 className="text-2xl sm:text-4xl font-bold text-hospital-navy tracking-tight leading-snug">
               Elevating local healthcare with global surgical standards.
-            </h2>
+            </h1>
             <p className="text-sm sm:text-base text-hospital-slate leading-relaxed">
               Founded at Powai Naka, Mahajan Multispecialist Hospital has emerged as a cornerstone of advanced orthopaedics, emergency trauma management, and critical care in Maharashtra. Recognizing that patients previously had to travel to larger metros for complex joint reconstructions or neuro-trauma stabilization, the hospital brought cutting-edge medical technologies directly to Satara.
             </p>
@@ -122,27 +73,34 @@ export const About: React.FC = () => {
               </Link>
               <Link
                 to="/departments"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-100 text-hospital-navy border border-hospital-border text-xs uppercase tracking-wider font-semibold hover:bg-slate-200 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-hospital-navy border border-hospital-border text-xs uppercase tracking-wider font-semibold hover:bg-hospital-ice/60 transition-colors"
               >
                 <span>Explore Departments</span>
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {HOSPITAL_GALLERY.slice(0, 4).map((photo, idx) => (
+          <div className="lg:col-span-6 space-y-4">
+            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden healthcare-card">
+              <ResponsiveImage
+                src="/assets/hospital/hospital-building-1400w.webp"
+                alt="Mahajan Multispecialist Hospital Building Exterior Satara"
+                className="w-full h-full object-cover [object-position:center_30%]"
+                priority
+                sizes="(max-width: 1024px) 100vw, 560px"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {HOSPITAL_GALLERY.slice(0, 2).map((photo) => (
                 <div
                   key={photo.id}
-                  className={`relative aspect-[3/2] rounded-2xl overflow-hidden shadow-subtle border border-hospital-border bg-slate-100 group ${
-                    idx % 2 === 1 ? 'sm:mt-6' : ''
-                  }`}
+                  className="relative aspect-[3/2] rounded-2xl overflow-hidden shadow-subtle border border-hospital-border bg-slate-100 group"
                 >
                   <ResponsiveImage
                     src={photo.image}
                     alt={photo.alt}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, 320px"
+                    sizes="(max-width: 640px) 50vw, 280px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-hospital-navy/85 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
@@ -156,6 +114,27 @@ export const About: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Verified Highlights Strip */}
+      <section className="bg-white py-10 border-y border-hospital-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {HOSPITAL_HIGHLIGHTS.map((item, idx) => (
+              <div key={idx} className="border-l-2 border-hospital-navy/20 pl-4">
+                <span className="text-3xl sm:text-5xl font-bold text-hospital-navy tracking-tight">
+                  {item.value}
+                </span>
+                <span className="block text-xs sm:text-sm font-bold text-hospital-charcoal mt-1">
+                  {item.label}
+                </span>
+                <span className="block text-[11px] text-hospital-muted mt-0.5">
+                  {item.sublabel}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

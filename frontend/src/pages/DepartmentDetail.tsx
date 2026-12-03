@@ -55,9 +55,9 @@ export const DepartmentDetail: React.FC = () => {
   const relatedDepartments = DEPARTMENTS.filter((d) => d.id !== dept.id).slice(0, 3);
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-hospital-soft min-h-screen">
-      {/* Light Healthcare Header Banner */}
-      <section className="relative py-14 sm:py-20 border-b border-hospital-border overflow-hidden">
+    <div className="pt-20 sm:pt-24 pb-20 bg-hospital-soft min-h-screen">
+      {/* Compact Department Hero Header */}
+      <section className="relative py-8 sm:py-12 border-b border-hospital-border overflow-hidden">
         <MedicalSectionBackground variant="wave" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
