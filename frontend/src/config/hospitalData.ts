@@ -624,12 +624,21 @@ export const INSURANCE_PARTNERS_CANDIDATES: InsurancePartnerItem[] = [
   },
   {
     id: "reliance-general",
-    name: "Reliance General Insurance",
+    name: "Reliance Insurance",
     logo: "/assets/insurance/approved-reliance-general.webp",
-    alt: "Reliance General Insurance logo",
+    alt: "Reliance Insurance logo",
     verified: true,
     qualityStatus: "approved",
-    auditNote: "Approved by Mahajan Hospital management."
+    auditNote: "Approved high-resolution logo provided by Mahajan Hospital management."
+  },
+  {
+    id: "aditya-birla-health",
+    name: "Aditya Birla Capital Health Insurance",
+    logo: "/assets/insurance/approved-aditya-birla.webp",
+    alt: "Aditya Birla Capital Health Insurance logo",
+    verified: true,
+    qualityStatus: "approved",
+    auditNote: "Approved high-resolution logo provided by Mahajan Hospital management."
   },
   {
     id: "future-generali",
