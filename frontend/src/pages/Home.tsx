@@ -1,5 +1,5 @@
 import React from 'react';
-import { HeroVideo } from '../components/HeroVideo';
+import { Hero3DSection } from '../components/hero3d/Hero3DSection';
 import { IntroductionSection } from '../sections/IntroductionSection';
 import { HighlightsSection } from '../sections/HighlightsSection';
 import { DepartmentsSection } from '../sections/DepartmentsSection';
@@ -13,8 +13,8 @@ import { ContactSection } from '../sections/ContactSection';
 export const Home: React.FC = () => {
   return (
     <main className="w-full min-h-screen overflow-x-hidden">
-      {/* SECTION 2: CINEMATIC VIDEO HERO */}
-      <HeroVideo />
+      {/* SECTION 2: 3D HEALTHCARE HERO */}
+      <Hero3DSection />
 
       {/* SECTION 3: INTRODUCTION */}
       <IntroductionSection />

@@ -15,7 +15,7 @@ export const InsurancePartnersSection: React.FC = () => {
     <section
       id="insurance-partners-section"
       aria-labelledby="insurance-partners-heading"
-      className="py-14 sm:py-20 border-t border-hospital-border relative overflow-hidden"
+      className="py-10 sm:py-14 border-t border-hospital-border relative overflow-hidden"
     >
       <MedicalSectionBackground variant="ice" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

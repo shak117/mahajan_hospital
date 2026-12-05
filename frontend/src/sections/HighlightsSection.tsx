@@ -5,11 +5,11 @@ import { MedicalSectionBackground } from '../components/MedicalSectionBackground
 
 export const HighlightsSection: React.FC = () => {
   return (
-    <section className="py-20 sm:py-28 border-y border-hospital-border relative overflow-hidden">
+    <section className="py-10 sm:py-14 lg:py-16 border-y border-hospital-border relative overflow-hidden">
       <MedicalSectionBackground variant="ice" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Context Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
           <div>
             <p className="text-xs uppercase tracking-widest text-hospital-muted font-semibold mb-2">
               Established Clinical Care

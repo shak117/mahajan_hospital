@@ -8,7 +8,7 @@ import { MedicalSectionBackground } from '../components/MedicalSectionBackground
 
 export const DepartmentsSection: React.FC = () => {
   return (
-    <section id="departments-section" className="py-24 sm:py-32 relative overflow-hidden border-t border-hospital-border">
+    <section id="departments-section" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden border-t border-hospital-border scroll-mt-20">
       <MedicalSectionBackground variant="crosses" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -101,7 +101,7 @@ export const DepartmentsSection: React.FC = () => {
         </div>
 
         {/* Dedicated Page & Booking CTAs */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/departments"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-hospital-navy text-white text-xs uppercase tracking-wider font-semibold hover:bg-hospital-accent-dark transition-all shadow-subtle"

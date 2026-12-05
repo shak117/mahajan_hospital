@@ -48,11 +48,11 @@ export const IntroductionSection: React.FC = () => {
   ];
 
   return (
-    <section id="introduction-section" className="py-24 sm:py-32 relative overflow-hidden border-t border-hospital-border">
+    <section id="introduction-section" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden border-t border-hospital-border scroll-mt-20">
       <MedicalSectionBackground variant="wave" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Large Editorial Headline */}
-        <div className="max-w-3xl mb-16 sm:mb-20">
+        <div className="max-w-3xl mb-10 sm:mb-12">
           <p className="text-xs uppercase tracking-widest text-hospital-accent font-semibold mb-3">
             Institutional Philosophy
           </p>

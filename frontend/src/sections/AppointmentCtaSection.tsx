@@ -7,7 +7,7 @@ import { MedicalSectionBackground } from '../components/MedicalSectionBackground
 
 export const AppointmentCtaSection: React.FC = () => {
   return (
-    <section className="py-20 sm:py-28 relative border-t border-hospital-border overflow-hidden">
+    <section className="py-10 sm:py-14 lg:py-16 relative border-t border-hospital-border overflow-hidden">
       <MedicalSectionBackground variant="crosses" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center rounded-3xl healthcare-card p-6 sm:p-10 lg:p-12">

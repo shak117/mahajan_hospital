@@ -312,7 +312,8 @@ export const DEPARTMENTS: DepartmentItem[] = [
       "Acute Burn Management & Contracture Release",
       "Cosmetic Contour & Scar Revision"
     ],
-    image: "",
+    image: "/assets/facilities/surgical-ot-1400w.webp",
+    imageAlt: "Sterile Surgical Operating Theatre for Plastic and Reconstructive Surgery at Mahajan Hospital",
     iconName: "ShieldCheck"
   },
   {
@@ -326,7 +327,8 @@ export const DEPARTMENTS: DepartmentItem[] = [
       "Diabetic Limb Salvage & Foot Ulcer Healing",
       "AV Fistula Creation for Dialysis Access"
     ],
-    image: "",
+    image: "/assets/facilities/c-arm-imaging-1400w.webp",
+    imageAlt: "Intraoperative C-Arm Fluoroscopy Imaging Suite for Vascular Procedures at Mahajan Hospital",
     iconName: "Workflow"
   },
   {
@@ -370,7 +372,8 @@ export const DEPARTMENTS: DepartmentItem[] = [
       "Orthognathic Jaw Realignment",
       "Oral Surgical Pathology Excision"
     ],
-    image: "",
+    image: "/assets/facilities/modular-laminar-ot-1400w.webp",
+    imageAlt: "Modular Laminar Air Flow Operating Theatre for Faciomaxillary Surgery at Mahajan Hospital",
     iconName: "Smile"
   }
 ];
@@ -408,7 +411,9 @@ export const FACILITIES: FacilityItem[] = [
     name: "Joint Replacement Robot",
     category: "Surgical & Robotics",
     description: "Sub-millimeter accuracy in robotic joint replacements for maximum implant longevity, natural joint kinematics, and faster ambulation.",
-    highlight: "Sub-millimeter surgical accuracy"
+    highlight: "Sub-millimeter surgical accuracy",
+    image: "/assets/facilities/joint-replacement-robot.webp",
+    imageAlt: "Robotic-Assisted Joint Replacement System in Modular Operating Theatre at Mahajan Hospital"
   },
   {
     id: "arthroscope",
@@ -523,21 +528,27 @@ export const FACILITIES: FacilityItem[] = [
     name: "24/7 Pharmacy",
     category: "Patient Comfort",
     description: "Fully stocked on-premises pharmacy with genuine emergency injectables, surgical consumables, and therapeutic prescriptions.",
-    highlight: "24-hour uninterrupted drug availability"
+    highlight: "24-hour uninterrupted drug availability",
+    image: "/assets/facilities/hospital-pharmacy.webp",
+    imageAlt: "24/7 On-Premises Hospital Pharmacy at Mahajan Multispecialist Hospital"
   },
   {
     id: "parking",
     name: "Parking Facilities",
     category: "Patient Comfort",
     description: "Designated, security-monitored vehicle parking with step-free wheelchair access and dedicated ambulance transit lanes.",
-    highlight: "Hassle-free patient & visitor access"
+    highlight: "Hassle-free patient & visitor access",
+    image: "/assets/facilities/hospital-parking.webp",
+    imageAlt: "Dedicated Hospital Parking, Wheelchair Ramp, and Ambulance Transit Lane"
   },
   {
     id: "canteen",
     name: "Canteen",
     category: "Patient Comfort",
     description: "Hygienic cafeteria providing wholesome, dietitian-approved meal options and fresh refreshments for patients and accompanying relatives.",
-    highlight: "Nutritionally balanced fresh meals"
+    highlight: "Nutritionally balanced fresh meals",
+    image: "/assets/facilities/hospital-canteen.webp",
+    imageAlt: "Clean and Hygienic Hospital Canteen & Dining Area for Patients and Visitors"
   }
 ];
 

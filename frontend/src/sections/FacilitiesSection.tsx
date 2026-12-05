@@ -51,11 +51,11 @@ export const FacilitiesSection: React.FC = () => {
   ];
 
   return (
-    <section id="facilities-section" className="py-24 sm:py-32 border-t border-hospital-border relative overflow-hidden">
+    <section id="facilities-section" className="py-12 sm:py-16 lg:py-20 border-t border-hospital-border relative overflow-hidden scroll-mt-20">
       <MedicalSectionBackground variant="clean" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16 sm:mb-20">
+        <div className="max-w-3xl mb-10 sm:mb-12">
           <p className="text-xs uppercase tracking-widest text-hospital-accent font-semibold mb-3">
             Infrastructure & Technology
           </p>
@@ -120,7 +120,7 @@ export const FacilitiesSection: React.FC = () => {
         </div>
 
         {/* Full Verified Facilities Gallery Filter */}
-        <div className="pt-12 border-t border-hospital-border">
+        <div className="pt-8 sm:pt-10 border-t border-hospital-border">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
               <h3 className="text-xl sm:text-2xl font-bold text-hospital-navy tracking-tight">
@@ -177,7 +177,7 @@ export const FacilitiesSection: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-5">
+          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-5">
             <Link
               to="/facilities"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-hospital-navy hover:text-hospital-accent transition-colors"
